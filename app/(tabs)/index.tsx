@@ -5,6 +5,7 @@ import { StyleSheet, View } from "react-native";
 import PlaceholderImage from "@/assets/images/background-image.png";
 import Button from "@/components/Button";
 import CircleButton from "@/components/CircleButton";
+import EmojiPicker from "@/components/EmojiPicker";
 import IconButton from "@/components/IconButton";
 import ImageViewer from "@/components/ImageViewer";
 
@@ -14,6 +15,8 @@ export default function Index() {
   );
   const [shouldShowAppOptions, setShouldShowAppOptions] =
     useState<boolean>(false);
+
+  const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
 
   const pickImageAsync = async () => {
     let result = await ImagePicker.launchImageLibraryAsync({
@@ -33,13 +36,15 @@ export default function Index() {
   const onReset = () => {
     setShouldShowAppOptions(false);
   };
-
   const onAddSticker = () => {
-    // we will implement this later
+    setIsModalVisible(true);
   };
 
+  const onModalClose = () => {
+    setIsModalVisible(false);
+  };
   const onSaveImageAsync = async () => {
-    // we will implement this later
+    alert("Image saved successfully.");
   };
 
   return (
@@ -75,6 +80,9 @@ export default function Index() {
           />
         </View>
       )}
+      <EmojiPicker isVisible={isModalVisible} onClose={onModalClose}>
+        {/* Emoji list component will go here */}
+      </EmojiPicker>
     </View>
   );
 }
