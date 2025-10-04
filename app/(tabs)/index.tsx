@@ -106,10 +106,10 @@ export default function Index() {
               imgSource={PlaceholderImage}
               selectedImage={selectedImage}
             />
+            {pickedEmoji && (
+              <EmojiSticker imageSize={40} stickerSource={pickedEmoji} />
+            )}
           </View>
-          {pickedEmoji && (
-            <EmojiSticker imageSize={40} stickerSource={pickedEmoji} />
-          )}
         </View>
         {shouldShowAppOptions ? (
           <View style={styles.optionsContainer}>
